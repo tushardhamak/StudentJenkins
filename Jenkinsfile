@@ -2,8 +2,8 @@ pipeline {
     agent any
 
     tools {
-        maven 'maven'   // Use the Maven name you configured in Jenkins
-        jdk 'jdk17'            // Use the JDK installation name in Jenkins
+        maven 'maven'      // Jenkins Maven installation name
+        jdk 'jdk17'        // Jenkins JDK installation name
     }
 
     stages {
@@ -18,7 +18,7 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Building with Maven...'
-                sh "mvn clean package -DskipTests"
+                bat "mvn clean package -DskipTests"
             }
         }
 
@@ -33,15 +33,15 @@ pipeline {
             steps {
                 echo 'Deploying Application...'
 
-                // Stop previous running instance (Windows safe)
+                // Stop previous instance
                 bat '''
                 echo Stopping old Spring Boot application...
-                taskkill /F /IM java.exe || echo No running instance found
+                taskkill /F /IM java.exe || echo No running Java process
                 '''
 
-                // Run new JAR
+                // Start the new JAR
                 bat '''
-                echo Starting new Spring Boot JAR...
+                echo Starting new Spring Boot application...
                 java -jar target/*.jar
                 '''
             }
